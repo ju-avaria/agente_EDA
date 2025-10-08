@@ -14,7 +14,7 @@ sns.set_theme(context="notebook", style="whitegrid")
 
 # ---------------- helpers ----------------
 def _cols_exist(df: pd.DataFrame, cols: Iterable[str]) -> List[str]:
-    """Devuelve solo las columnas que existen en df."""
+    """Retorna apenas as colunas que existem em df."""
     return [c for c in cols if c in df.columns]
 
 def _dropna(df: pd.DataFrame, cols: Iterable[str]) -> pd.DataFrame:
@@ -41,7 +41,7 @@ def _empty_fig(title: str = "Sem dados", figsize=None):
 
 # ---------------- básicos ----------------
 def histogram(df: pd.DataFrame, col: str, bins: int = 30, kde: bool = True,figsize=None ):
-    """Histograma (opcionalmente con KDE) para una columna numérica."""
+    """Histograma (opcional no KDE) para uma coluna numérica."""
     if col not in df.columns or not pd.api.types.is_numeric_dtype(df[col]):
         return _empty_fig(f"Não numérico ou não existe: {col}")
     data = df[col].dropna()
@@ -57,7 +57,7 @@ def histogram(df: pd.DataFrame, col: str, bins: int = 30, kde: bool = True,figsi
 
 
 def bar_counts(df: pd.DataFrame, col: str, top_n: int = 20, normalize: bool = False, ascending: bool = False,figsize=None):
-    """Gráfico de barras con las categorías más/menos frecuentes."""
+    """Gráfico de barras com as categorias mais/menos frequentes."""
     if col not in df.columns:
         return _empty_fig(f"A coluna não existe: {col}")
     s = df[col].dropna().astype("object")
@@ -77,7 +77,7 @@ def bar_counts(df: pd.DataFrame, col: str, top_n: int = 20, normalize: bool = Fa
 
 
 def boxplot(df: pd.DataFrame, col: str, by: Optional[str] = None, figsize=None):
-    """Boxplot para una columna numérica; opcionalmente segmentado por una categórica."""
+    """Boxplot para uma coluna numérica; opcionalmente segmentado por um categórico."""
     if col not in df.columns or not pd.api.types.is_numeric_dtype(df[col]):
         return _empty_fig(f"Não numérico ou não existe: {col}")
     cols = [col] + ([by] if by else [])
@@ -100,7 +100,7 @@ def boxplot(df: pd.DataFrame, col: str, by: Optional[str] = None, figsize=None):
 
 
 def violinplot(df: pd.DataFrame, col: str, by: Optional[str] = None, figsize=None):
-    """Violin plot similar al boxplot, útil para ver densidades por grupo."""
+    """Violin plot similar ao boxplot, útil ver densidades por grupo."""
     if col not in df.columns or not pd.api.types.is_numeric_dtype(df[col]):
         return _empty_fig(f"Não numérico ou não existe: {col}")
     cols = [col] + ([by] if by else [])
@@ -140,7 +140,7 @@ def scatter(df: pd.DataFrame, x: str, y: str, hue: Optional[str] = None, max_poi
 
 
 def heatmap_corr(df: pd.DataFrame, cols: Optional[List[str]] = None, method: str = "pearson", annot: bool = False, figsize=None):
-    """Matriz de correlación para columnas numéricas."""
+    """Matriz de correlação para colunas numéricas."""
 
     if cols is None:
         cols = df.select_dtypes(include="number").columns.tolist()
@@ -148,8 +148,6 @@ def heatmap_corr(df: pd.DataFrame, cols: Optional[List[str]] = None, method: str
     if len(cols) < 2:
         return _empty_fig("≥ 2 colunas numéricas necessárias")
     corr = df[cols].corr(method=method)
-    # fig_w = max(6, 0.5 * len(cols) + 2)
-    # fig_h = max(5, 0.5 * len(cols) + 2)
     fig, ax = plt.subplots(figsize=figsize or (max(6, 0.5*len(cols)+2), max(5, 0.5*len(cols)+2)))
     sns.heatmap(corr, ax=ax, cmap="coolwarm", center=0, annot=annot, fmt=".2f", square=False)
     ax.set_title(f"Correlação ({method})")
@@ -189,8 +187,8 @@ def line_time(df: pd.DataFrame, date_col: str, value_col: str, freq: Optional[st
 
 def pairplot(df: pd.DataFrame, cols: Optional[List[str]] = None, hue: Optional[str] = None, max_points: Optional[int] = 2000):
     """
-    Pairplot para un subconjunto de columnas numéricas (muestra si es grande).
-    Devuelve fig listo para st.pyplot.
+    Pairplot para um subconjunto de colunas numéricas (mostra se for grande).
+    Retorna fig pronto para st.pyplot.
     """
     if cols is None:
         cols = df.select_dtypes(include="number").columns.tolist()
@@ -210,9 +208,9 @@ def pairplot(df: pd.DataFrame, cols: Optional[List[str]] = None, hue: Optional[s
 
 def cluster_scatter(df: pd.DataFrame, x: str, y: str, labels, centroids: Optional[np.ndarray] = None):
     """
-    Scatter coloreado por etiquetas de cluster; opcionalmente dibuja centroides.
-    - labels puede ser pd.Series o array; se reindexa para alinear.
-    - centroids: array shape (k, 2) opcional.
+      Dispersão colorida por rótulos de cluster; opcionalmente, desenhe centróides.
+    - os rótulos podem ser pd.Series ou array; é reindexado para alinhar.
+    - centróides: forma de array (k, 2) opcional.
     """
     for c in (x, y):
         if c not in df.columns or not pd.api.types.is_numeric_dtype(df[c]):
@@ -233,26 +231,10 @@ def cluster_scatter(df: pd.DataFrame, x: str, y: str, labels, centroids: Optiona
     return fig
 
 
-# def elbow_plot(df_metrics: pd.DataFrame):
-#     """
-#     df_metrics: DataFrame con columnas ['k','inertia'] (y opcional 'silhouette')
-#     """
-#     if df_metrics is None or df_metrics.empty or "k" not in df_metrics.columns or "inertia" not in df_metrics.columns:
-#         return _empty_fig("Sin métricas para elbow")
-#     fig, ax = plt.subplots(figsize=(6, 4))
-#     ax.plot(df_metrics["k"], df_metrics["inertia"], marker="o")
-#     ax.set_xlabel("k")
-#     ax.set_ylabel("Inercia")
-#     ax.set_title("Método del codo (Elbow)")
-#     ax.grid(True, linestyle="--", alpha=0.4)
-#     fig.tight_layout()
-#     return fig
-
-# --- Gráficos para Paso 6 ---
 
 def heatmap_from_matrix(matrix_df: pd.DataFrame, title: str = "Matriz"):
     """
-    Recibe un DataFrame cuadrado (p. ej., Cramér's V o correlación) y renderiza un heatmap.
+    Recebe um DataFrame quadrado (por exemplo, V de Cramér ou correlação) e renderiza um mapa de calor.
     """
     if matrix_df is None or isinstance(matrix_df, dict) or matrix_df.empty:
         return _empty_fig("Sem dados para heatmap")
@@ -267,7 +249,7 @@ def heatmap_from_matrix(matrix_df: pd.DataFrame, title: str = "Matriz"):
 
 def crosstab_heatmap(df: pd.DataFrame, x: str, y: str, normalize: str = "index", figsize=None):
     """
-    Heatmap a partir de crosstab normalizado (por fila por defecto).
+    Mapa de calor da crosstab normalizada (por linha por padrão).
     """
     if x not in df.columns or y not in df.columns:
         return _empty_fig("Colunas não encontradas")
@@ -281,3 +263,17 @@ def crosstab_heatmap(df: pd.DataFrame, x: str, y: str, normalize: str = "index",
     ax.set_ylabel(x)
     fig.tight_layout()
     return fig
+
+def heatmap_corr_auto(df: pd.DataFrame,
+                      method: str = "spearman",
+                      annot: bool = False,
+                      figsize=None):
+    """
+    Atalho usado pelo qa.py:
+    - Seleciona automaticamente apenas colunas numéricas
+    - Chama heatmap_corr com o método/annot/figsize informados
+    """
+    cols = df.select_dtypes(include="number").columns.tolist()
+    if len(cols) < 2:
+        return _empty_fig("≥ 2 colunas numéricas necessárias")
+    return heatmap_corr(df, cols=cols, method=method, annot=annot, figsize=figsize or DEFAULT_FIGSIZE)

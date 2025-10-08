@@ -461,7 +461,7 @@ def cross_tab(
     y: str,
     normalize: Optional[str] = None,
     dropna: bool = True
-) -> pd.DataFrame | Dict[str, str]:
+    ) -> pd.DataFrame | Dict[str, str]:
     """
     Tabla cruzada entre dos columnas categóricas.
     normalize: None | 'index' | 'columns' | 'all'

@@ -1,1 +1,100 @@
-[]
+[
+  {
+    "id": "3037877b-5a00-4d77-9543-e338fb3e71ad",
+    "created_at": "2025-10-08T21:27:53Z",
+    "text": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "tags": [
+      "schema"
+    ],
+    "dataset": {
+      "name": "BMW sales data (2010-2024) (1).csv",
+      "shape": "50000x11"
+    },
+    "question": "Quais as categorias mais frequentes em Transmission?",
+    "answer": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "meta": {
+      "routing": {
+        "used": false,
+        "confidence": 0.0,
+        "intent_llm": "schema",
+        "columns_llm": [],
+        "heuristic_intent": "schema"
+      }
+    }
+  },
+  {
+    "id": "b09d2851-aeb4-4b30-ab55-991cca1283fb",
+    "created_at": "2025-10-08T21:34:40Z",
+    "text": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "tags": [
+      "schema"
+    ],
+    "dataset": {
+      "name": "BMW sales data (2010-2024) (1).csv",
+      "shape": "50000x11"
+    },
+    "question": "segun os carros vendidos qual recomenda comprar ?",
+    "answer": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "meta": {
+      "routing": {
+        "used": false,
+        "confidence": 0.0,
+        "intent_llm": "schema",
+        "columns_llm": [],
+        "heuristic_intent": "schema"
+      }
+    }
+  },
+  {
+    "id": "72bee79c-72bc-452f-9ad1-e2cb4dcf5a41",
+    "created_at": "2025-10-08T22:15:18Z",
+    "text": "Top correlações (valor absoluto): `Year` × `Mileage_KM` (|ρ|=0.01), `Engine_Size_L` × `Mileage_KM` (|ρ|=0.00), `Mileage_KM` × `Price_USD` (|ρ|=0.00).",
+    "tags": [
+      "correlation"
+    ],
+    "dataset": {
+      "name": "BMW sales data (2010-2024) (1).csv",
+      "shape": "50000x11"
+    },
+    "question": "Mostre a correlação entre variáveis.",
+    "answer": "Top correlações (valor absoluto): `Year` × `Mileage_KM` (|ρ|=0.01), `Engine_Size_L` × `Mileage_KM` (|ρ|=0.00), `Mileage_KM` × `Price_USD` (|ρ|=0.00).",
+    "meta": {
+      "routing": {
+        "mode": "auto",
+        "used": true,
+        "chosen": false,
+        "confidence": 0.0,
+        "intent_llm": "schema",
+        "columns_llm": [],
+        "heuristic_intent": "correlation",
+        "threshold": 0.55
+      }
+    }
+  },
+  {
+    "id": "25b98d42-88b8-4b83-97c4-fd18380b652a",
+    "created_at": "2025-10-08T22:42:14Z",
+    "text": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "tags": [
+      "schema"
+    ],
+    "dataset": {
+      "name": "BMW sales data (2010-2024) (1).csv",
+      "shape": "50000x11"
+    },
+    "question": "Quais as categorias mais frequentes em Transmission?",
+    "answer": "Foram encontrados **3** tipos de dados em **11** colunas: `object` (6), `int64` (4), `float64` (1).",
+    "meta": {
+      "routing": {
+        "mode": "auto",
+        "used": true,
+        "chosen": false,
+        "confidence": 0.0,
+        "intent_llm": "schema",
+        "columns_llm": [],
+        "heuristic_intent": "schema",
+        "threshold": 0.55
+      }
+    }
+  }
+]

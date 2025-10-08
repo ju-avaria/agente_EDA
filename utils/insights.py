@@ -1,12 +1,10 @@
-# --- Conclusões em Português ---
-
 from typing import List, Optional
 import numpy as np
 import pandas as pd
 from utils.eda import (
     infer_types, numeric_summary, categorical_summary,
     top_correlations, cramers_v_matrix, eta_squared_anova
-)
+    )
 
 
 def _fmt(x, nd=2):
